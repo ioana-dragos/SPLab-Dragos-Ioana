@@ -1,0 +1,22 @@
+package ro.uvt.models;
+
+import jakarta.persistence.*;
+
+@Entity
+@DiscriminatorValue("YEAR")
+public class YearBlock extends ContentBlock{
+    private Integer year;
+
+    public YearBlock() {}
+
+    public YearBlock(Integer year) {
+        this.year = year;
+    }
+
+    public Integer getYear() {
+        return year;
+    }
+    public void setYear(Integer year) {
+        this.year = year;
+    }
+}
