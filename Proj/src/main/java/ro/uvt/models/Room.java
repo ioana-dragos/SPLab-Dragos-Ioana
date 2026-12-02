@@ -1,7 +1,7 @@
 package ro.uvt.models;
 
 import jakarta.persistence.*;
-
+import ro.uvt.services.Visitor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,5 +73,8 @@ public class Room {
     public void addArtwork(Artwork artwork) {
         artworks.add(artwork);
         artwork.setRoom(this);
+    }
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

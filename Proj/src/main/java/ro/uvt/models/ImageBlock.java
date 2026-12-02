@@ -1,6 +1,7 @@
 package ro.uvt.models;
 
 import jakarta.persistence.*;
+import ro.uvt.services.Visitor;
 
 @Entity
 @DiscriminatorValue("IMAGE")
@@ -18,5 +19,9 @@ public class ImageBlock extends ContentBlock{
     }
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

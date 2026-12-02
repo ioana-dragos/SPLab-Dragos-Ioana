@@ -5,7 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.*;
 import jakarta.persistence.Id;
-
+import ro.uvt.services.Visitor;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -77,5 +77,9 @@ public class Artwork {
     public void addContentBlock(ContentBlock block){
         contentBlocks.add(block);
         block.setArtwork(this);
+    }
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }
