@@ -1,6 +1,7 @@
 package ro.uvt.models;
 
 import jakarta.persistence.*;
+import ro.uvt.services.Visitor;
 
 @Entity
 @DiscriminatorValue("TEXT")
@@ -19,5 +20,9 @@ public class TextBlock extends ContentBlock{
     }
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

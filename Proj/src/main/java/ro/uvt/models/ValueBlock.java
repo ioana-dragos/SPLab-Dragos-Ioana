@@ -1,6 +1,7 @@
 package ro.uvt.models;
 
 import jakarta.persistence.*;
+import ro.uvt.services.Visitor;
 
 @Entity
 @DiscriminatorValue("VALUE")
@@ -20,5 +21,9 @@ public class ValueBlock extends ContentBlock{
 
     public void setEstimatedValue(Double estimatedValue) {
         this.estimatedValue = estimatedValue;
+    }
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

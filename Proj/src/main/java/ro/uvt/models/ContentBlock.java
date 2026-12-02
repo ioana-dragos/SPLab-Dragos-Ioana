@@ -1,6 +1,7 @@
 package ro.uvt.models;
 
 import jakarta.persistence.*;
+import ro.uvt.services.Visitor;
 
 @Entity
 @Table(name="content_blocks")
@@ -36,4 +37,6 @@ public abstract class ContentBlock {
     public void setArtwork(Artwork artwork) {
         this.artwork = artwork;
     }
+
+    public abstract void accept(Visitor visitor);
 }

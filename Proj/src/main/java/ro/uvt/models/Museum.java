@@ -2,7 +2,7 @@ package ro.uvt.models;
 
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-
+import ro.uvt.services.Visitor;
 import java.util.ArrayList;
 import java.util.List;
 import jakarta.persistence.*;
@@ -72,6 +72,10 @@ public class Museum {
     {
         exhibitions.add(exhibition);
         exhibition.setMuseum(this);
+    }
+
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }
 
