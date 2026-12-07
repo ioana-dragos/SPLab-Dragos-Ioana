@@ -2,6 +2,7 @@ package ro.uvt.models;
 
 import jakarta.persistence.*;
 import ro.uvt.services.Visitor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name="content_blocks")
@@ -15,6 +16,7 @@ public abstract class ContentBlock {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="artwork_id")
+    @JsonIgnore
     private Artwork artwork;
 
     public ContentBlock() {}
