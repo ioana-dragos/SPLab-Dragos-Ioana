@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Muzeu - Administrare Colecții</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Administrare Colecții & Expoziții Muzeu</h1>
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Adaugă Muzeu</h3>
+        <input id="m-name" placeholder="Nume muzeu (ex: Muzeul de Artă)">
+        <input id="m-city" placeholder="Oraș (ex: Timișoara)">
+        <button onclick="addMuseum()">Adaugă Muzeu</button>
+    </div>
+
+    <div class="card">
+        <h3>2. Adaugă Expoziție</h3>
+        <input id="e-museumId" type="number" placeholder="ID Muzeu">
+        <input id="e-title" placeholder="Titlu expoziție">
+        <button onclick="addExhibition()">Adaugă Expoziție</button>
+    </div>
+
+    <div class="card">
+        <h3>3. Adaugă Sală</h3>
+        <input id="r-exhibitionId" type="number" placeholder="ID Expoziție">
+        <input id="r-name" placeholder="Nume sală (ex: Sala Baroc)">
+        <button onclick="addRoom()">Adaugă Sală</button>
+    </div>
+
+    <div class="card">
+        <h3>4. Adaugă Operă de Artă</h3>
+        <input id="a-roomId" type="number" placeholder="ID Sală">
+        <input id="a-title" placeholder="Titlu operă">
+        <input id="a-artist" placeholder="Artist">
+        <button onclick="addArtwork()">Adaugă Operă</button>
+    </div>
+</div>
+
+<div class="card">
+    <h3>5. Adaugă Detalii la Operă de Artă (Content Blocks)</h3>
+    <input id="b-artworkId" type="number" placeholder="ID Operă de artă" style="max-width: 200px;">
+    <div class="grid" style="margin-bottom: 0;">
+        <div>
+            <input id="b-text" placeholder="Descriere / tehnică">
+            <button onclick="addBlock('text', { text: getVal('b-text') })">Adaugă Descriere</button>
+        </div>
+        <div>
+            <input id="b-image" placeholder="URL Fotografie">
+            <button onclick="addBlock('image', { imageUrl: getVal('b-image') })">Adaugă Fotografie</button>
+        </div>
+        <div>
+            <input id="b-value" type="number" placeholder="Valoare asigurată (EUR)">
+            <button onclick="addBlock('value', { estimatedValue: Number(getVal('b-value')) })">Adaugă Valoare</button>
+        </div>
+        <div>
+            <input id="b-year" type="number" placeholder="Anul creației">
+            <button onclick="addBlock('year', { year: Number(getVal('b-year')) })">Adaugă An</button>
+        </div>
+    </div>
+</div>
+
+<div id="summary-container"></div>
+
+<div class="card">
+    <h3>Vizualizare Ierarhică (View) <button onclick="loadMuseums()" style="float:right;">Reîncarcă</button></h3>
+    <div id="tree"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
