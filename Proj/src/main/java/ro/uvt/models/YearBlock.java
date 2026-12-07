@@ -6,7 +6,8 @@ import ro.uvt.services.Visitor;
 @Entity
 @DiscriminatorValue("YEAR")
 public class YearBlock extends ContentBlock{
-    private Integer year;
+    @Column(name = "creation_year")
+    private int year;
 
     public YearBlock() {}
 

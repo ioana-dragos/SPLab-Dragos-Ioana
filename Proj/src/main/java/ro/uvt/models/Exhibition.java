@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import ro.uvt.services.Visitor;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name="exhibitions")
@@ -20,6 +21,7 @@ public class Exhibition {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="museum_id")
+    @JsonIgnore
     private Museum museum;
 
     @OneToMany(mappedBy = "exhibition", cascade = CascadeType.ALL, orphanRemoval = true)
