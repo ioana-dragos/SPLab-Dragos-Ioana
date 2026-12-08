@@ -76,7 +76,7 @@ async function loadMuseums() {
                                     <b>[Operă #${a.id}] ${a.title}</b> - ${a.artist || ''}
                                     <ul>
                                         ${(a.contentBlocks || []).map(b => {
-        if (b.content || b.text) return `<li>Descriere: ${b.content || b.text}</li>`;
+        if (b.content) return `<li>Descriere: ${b.content}</li>`;
         if (b.imageUrl) return `<li>Foto: <img class="art-img" src="${b.imageUrl}"></li>`;
         if (b.estimatedValue !== undefined) return `<li>Valoare asigurată: ${b.estimatedValue} EUR</li>`;
         if (b.year !== undefined) return `<li>An creație: ${b.year}</li>`;
